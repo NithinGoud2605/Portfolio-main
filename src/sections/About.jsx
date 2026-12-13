@@ -10,14 +10,16 @@ const About = () => {
       <div className="my-10 grid xl:grid-cols-3 xl:grid-rows-2 md:grid-cols-2 grid-cols-1 gap-5 h-full">
         <div className="col-span-3 xl:row-span-3">
           <div className="grid-container">
-            <LazyImage src="assets/grid1.png" alt="grid-1" className="w-full sm:h-[276px] h-fit object-contain" />
+            <LazyImage src="/assets/grid1.png" alt="grid-1" className="w-full sm:h-[276px] h-fit object-contain" />
 
             <div>
-              <p className="grid-headtext">I'm Sai Nithin Goud K</p>
+              <p className="grid-headtext">I&apos;m Sai Nithin Goud K</p>
               <p className="grid-subtext">
-              Software Engineer with experience owning and building scalable backend and full-stack systems, including REST APIs, event-driven services, and cloud-deployed applications. Currently serving as Founding Engineer at Anthum, where I lead end-to-end development of an AI-enabled marketplace—owning architecture across frontend, backend, and infrastructure, with real-time WebSockets, Redis caching, and AI-assisted product workflows.
+                Founding Engineer at General Creative, an AI startup in San Francisco. I built our ads marketplace end to end: the React frontend, the Django and Python backend, and the AWS infrastructure it runs on, including the creator side and its AI studio. I also build the agent workflows that run inside the product, with multiple agents working shared tasks in production.
               </p>
-              <p className="grid-subtext">With a strong foundation in data structures, algorithms, and system design, I focus on delivering production-ready code, debugging live issues, and improving reliability across backend, databases, and cloud infrastructure. Proficient in Python, C++, Java, JavaScript, and SQL with hands-on experience in React, Next.js, Node.js, Django, Kafka, and AWS. Currently pursuing a Master's in Computer Science at the University of Cincinnati, with coursework in distributed systems, cloud computing, database systems, and machine learning.</p>
+              <p className="grid-subtext">
+                Before this I worked as a backend engineer at Skyinfolab and interned at Nuubi on a real-time learning platform. My stack is Python and TypeScript, React and Django, PostgreSQL, Redis, and Kafka, with ML when the product calls for it. I hold an M.S. in Computer Science from the University of Cincinnati.
+              </p>
 
             </div>
           </div>

@@ -2,8 +2,21 @@ import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { programmingLanguages, frameworks, aiMlFrameworks, dataStreaming, cloudDevOpsTools } from '../constants/logos.js';
-import { gsap, ScrollTrigger } from '../utils/gsapSetup.js';
+import { gsap } from '../utils/gsapSetup.js';
 import LazyImage from '../components/LazyImage.jsx';
+
+// Logo indexes run on across groups, so each group starts where the last ended.
+const skillGroups = [
+  { skills: programmingLanguages, title: 'Languages', color: 'rgba(59, 130, 246, 0.5)', delay: 0.2 },
+  { skills: frameworks, title: 'Frameworks', color: 'rgba(168, 85, 247, 0.5)', delay: 0.4 },
+  { skills: aiMlFrameworks, title: 'AI / ML', color: 'rgba(249, 115, 22, 0.5)', delay: 0.5 },
+  { skills: dataStreaming, title: 'Databases & Messaging', color: 'rgba(34, 197, 94, 0.5)', delay: 0.6 },
+  { skills: cloudDevOpsTools, title: 'Cloud & DevOps', color: 'rgba(236, 72, 153, 0.5)', delay: 0.8 },
+].reduce((acc, group) => {
+  const prev = acc[acc.length - 1];
+  const offset = prev ? prev.offset + prev.skills.length : 0;
+  return [...acc, { ...group, offset }];
+}, []);
 
 const Skills = () => {
   const { ref: skillsRef, inView: skillsInView } = useInView({
@@ -11,58 +24,6 @@ const Skills = () => {
     rootMargin: '0px 0px 0px 0px', // No margin restrictions
     triggerOnce: false // Allow re-triggering for debugging
   });
-
-  // Create different entrance directions for logos with more dramatic effects
-  const getDirectionalVariant = (direction) => {
-    const directions = {
-      'top': { x: 0, y: -400, rotate: -20 },
-      'bottom': { x: 0, y: 400, rotate: 20 },
-      'left': { x: -400, y: 0, rotate: -25 },
-      'right': { x: 400, y: 0, rotate: 25 },
-      'topLeft': { x: -350, y: -350, rotate: -30 },
-      'topRight': { x: 350, y: -350, rotate: 30 },
-      'bottomLeft': { x: -350, y: 350, rotate: -35 },
-      'bottomRight': { x: 350, y: 350, rotate: 35 }
-    };
-    
-    return {
-      hidden: { 
-        opacity: 0, 
-        scale: 0.1, // Start much smaller
-        ...directions[direction]
-      },
-      visible: { 
-        opacity: 1, 
-        x: 0, 
-        y: 0, 
-        scale: 1,
-        rotate: 0,
-        transition: {
-          type: "spring",
-          stiffness: 80,
-          damping: 12,
-          mass: 1.2,
-          duration: 1.2 // Longer animation
-        }
-      },
-      hover: {
-        scale: 1.15,
-        rotate: [0, -5, 5, 0],
-        y: [-5, 0, -5],
-        transition: {
-          duration: 0.6,
-          ease: "easeInOut",
-          repeat: Infinity,
-          repeatType: "reverse"
-        }
-      }
-    };
-  };
-
-
-
-  // Define entrance directions for each category
-  const directions = ['top', 'topLeft', 'left', 'bottomLeft', 'bottom', 'bottomRight', 'right', 'topRight'];
 
   // Capture logo target positions once after render
   useEffect(() => {
@@ -100,8 +61,6 @@ const Skills = () => {
       </motion.p>
       <div className="grid grid-cols-4 gap-3">
         {skills.map((tech, index) => {
-          const direction = directions[index % directions.length];
-          const variants = getDirectionalVariant(direction);
           
           return (
             <div className="text-center" key={tech.name}>
@@ -252,8 +211,8 @@ const Skills = () => {
         img.addEventListener('mouseenter', enter);
         img.addEventListener('mouseleave', leave);
         // store to cleanup
-        img._enter = enter; // eslint-disable-line no-underscore-dangle
-        img._leave = leave; // eslint-disable-line no-underscore-dangle
+        img._enter = enter;
+        img._leave = leave;
       });
 
     }, rootRef);
@@ -273,22 +232,11 @@ const Skills = () => {
         <p data-skills-title className="head-text sm:text-3xl text-xl font-medium text-space_gradient text-center font-generalsans">SKILLS</p>
 
         <div className="grid lg:grid-cols-2 grid-cols-1 mt-12 gap-5 w-full">
-          {/* Programming Languages */}
-          {renderSkillCategory(programmingLanguages, "Programming Languages", "rgba(59, 130, 246, 0.5)", 0.2, 0)}
-
-          {/* Frameworks & Libraries */}
-          {renderSkillCategory(frameworks, "Frameworks & Libraries", "rgba(168, 85, 247, 0.5)", 0.4, 6)}
-
-          {/* AI/ML Frameworks */}
-          {renderSkillCategory(aiMlFrameworks, "AI/ML Frameworks", "rgba(249, 115, 22, 0.5)", 0.5, 15)}
-
-          {/* Databases & Data */}
-          {renderSkillCategory(dataStreaming, "Databases & Data Systems", "rgba(34, 197, 94, 0.5)", 0.6, 21)}
-
-          {/* DevOps & Tools */}
-          {renderSkillCategory(cloudDevOpsTools, "Cloud / DevOps / Tools", "rgba(236, 72, 153, 0.5)", 0.8, 28)}
-
-
+          {skillGroups.map((group) => (
+            <React.Fragment key={group.title}>
+              {renderSkillCategory(group.skills, group.title, group.color, group.delay, group.offset)}
+            </React.Fragment>
+          ))}
         </div>
         
         {/* Additional Skills Text */}
@@ -302,19 +250,19 @@ const Skills = () => {
           <div className="grid md:grid-cols-2 grid-cols-1 gap-4 max-w-4xl mx-auto">
             <div className="bg-space-400/30 backdrop-blur-sm rounded-lg p-4 border border-space-500/30">
               <h4 className="text-blue-300 font-semibold mb-2">Systems & Backend</h4>
-              <p className="text-white/70 text-sm">Algorithms & Data Structures • System Design • Microservices • REST & GraphQL APIs • Performance Tuning</p>
+              <p className="text-white/70 text-sm">System Design • Microservices • REST & GraphQL APIs • Data Structures & Algorithms • JWT & RBAC</p>
             </div>
             <div className="bg-space-400/30 backdrop-blur-sm rounded-lg p-4 border border-space-500/30">
               <h4 className="text-green-300 font-semibold mb-2">Cloud Infrastructure</h4>
-              <p className="text-white/70 text-sm">AWS EC2, Lambda, S3 • CI/CD Pipelines • Docker • Kubernetes • Terraform • Kafka</p>
+              <p className="text-white/70 text-sm">AWS (EC2, S3, Lambda) • Docker • Kubernetes • Terraform • GitHub Actions • CI/CD Pipelines</p>
             </div>
             <div className="bg-space-400/30 backdrop-blur-sm rounded-lg p-4 border border-space-500/30">
-              <h4 className="text-orange-300 font-semibold mb-2">AI/ML</h4>
-              <p className="text-white/70 text-sm">Scikit-learn • XGBoost • PyTorch • TensorFlow • RAG • LLM Integrations • LangChain</p>
+              <h4 className="text-orange-300 font-semibold mb-2">AI / ML</h4>
+              <p className="text-white/70 text-sm">LLM Integrations • AI Agents • RAG • LangChain • scikit-learn • XGBoost • PyTorch • TensorFlow</p>
             </div>
             <div className="bg-space-400/30 backdrop-blur-sm rounded-lg p-4 border border-space-500/30">
-              <h4 className="text-purple-300 font-semibold mb-2">Data & Practices</h4>
-              <p className="text-white/70 text-sm">PostgreSQL • MySQL • MongoDB • Redis • Event-Driven Architecture • Git/GitHub/GitLab</p>
+              <h4 className="text-purple-300 font-semibold mb-2">Data & Messaging</h4>
+              <p className="text-white/70 text-sm">PostgreSQL • MongoDB • MySQL • Redis • Kafka • WebSockets • Socket.io • Event-Driven Architecture</p>
             </div>
           </div>
         </motion.div>

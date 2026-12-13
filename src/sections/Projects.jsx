@@ -27,19 +27,55 @@ const Projects = () => {
 
   const projects = [
     {
+      id: 0,
+      title: "Finorn: AI-Powered Financial Insights Platform",
+      subtitle: "React · Node/Express · PostgreSQL · Stripe · AWS · LLMs",
+      category: "FinTech SaaS",
+      description: "Financial management SaaS with smart invoicing, contract workflows, client management, real-time dashboards and AI business insights.",
+      features: [
+        "Built smart invoicing, contract workflows, client management, and real-time dashboards for freelancers and small teams.",
+        "JWT authentication and role-based access control for multi-tenant use.",
+        "AI-driven analytics pipelines for revenue forecasting, expense insights, and business health scoring using statistical models and LLM-assisted analysis, improving forecast accuracy by about 25%.",
+        "Containerized services deployed on AWS with CI/CD, Stripe payments, and live KPI tracking."
+      ],
+      technologies: ["React", "Node.js", "Express", "PostgreSQL", "Stripe", "AWS", "Docker", "LLMs"],
+      architecture: [
+        "Multi-tenant SaaS with JWT + RBAC",
+        "AI Analytics Pipeline (statistical models + LLMs)",
+        "Containerized Services on AWS with CI/CD",
+        "Stripe Billing and Webhooks"
+      ],
+      metrics: [
+        { value: "~25%", label: "Forecast Accuracy" },
+        { value: "RBAC", label: "Multi-tenant" },
+        { value: "Live", label: "KPI Tracking" },
+        { value: "Stripe", label: "Payments" }
+      ],
+      demoLink: "#",
+      githubLink: "https://github.com/NithinGoud2605/Finance-Application",
+      icon: (
+        <svg className="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="15" y="15" width="70" height="70" rx="10" stroke="currentColor" strokeWidth="3" fill="none"/>
+          <path d="M25 70L42 50L55 60L75 32" stroke="currentColor" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+          <circle cx="75" cy="32" r="4" fill="currentColor"/>
+          <path d="M25 78h50" stroke="currentColor" strokeWidth="2"/>
+        </svg>
+      ),
+      color: "text-emerald-400"
+    },
+    {
       id: 1,
       title: "E-commerce & Real-Time Analytics Platform",
-      subtitle: "Django · Spring Boot · Kafka · GraphQL · AWS EKS · Stripe",
+      subtitle: "Microservices · Kafka · REST + GraphQL · React · Redis",
       category: "Enterprise Platform",
-      description: "Microservices marketplace with JWT/RBAC behind an API gateway, REST + GraphQL, and real-time analytics.",
+      description: "Microservices marketplace on a Kafka-driven event architecture, with REST and GraphQL APIs, a React frontend, and a Redis-cached recommendation engine.",
       features: [
-        "Developed microservices marketplace (auth, catalog, cart, orders, payments) secured with JWT and RBAC behind an API gateway, supporting REST + GraphQL and scaling to 5K+ concurrent users.",
-        "Engineered Kafka topics for orders, payments, and inventory with back-pressure and partition-affinity, delivering 40% higher throughput under peak load.",
-        "Built a graph-based recommendation system with caching, cutting stock mismatches and boosting conversions.",
-        "Established CI/CD with Jenkins and Terraform for automated ECR builds and EKS rolling deployments.",
-        "Optimized Stripe webhook handlers with retry + DLQ ensuring exactly-once order state transitions; eliminated duplicate charges."
+        "Microservices marketplace on a Kafka-driven event architecture, with idempotent consumers, dead-letter queues, and retries for reliable order processing.",
+        "REST and GraphQL APIs with a React frontend improved page load times by about 20%.",
+        "Raised order-processing throughput by about 40% under peak load.",
+        "Redis-cached recommendation engine for fast, personalized product suggestions."
       ],
-      technologies: ["Django", "Spring Boot", "Kafka", "GraphQL", "AWS EKS", "Stripe", "Prometheus", "Jenkins"],
+      technologies: ["Django", "React", "Kafka", "GraphQL", "REST", "Redis", "Docker", "AWS"],
       architecture: [
         "Microservices Architecture with API Gateway",
         "Event-Driven Design with Kafka Streams",
@@ -47,14 +83,13 @@ const Projects = () => {
         "Redis Caching Layer for Performance"
       ],
       metrics: [
-        { value: "5k", label: "Orders/Day" },
-        { value: "99.99%", label: "Uptime" },
-        { value: "<100ms", label: "API Response" },
-        { value: "+25%", label: "Throughput" }
+        { value: "~40%", label: "Throughput" },
+        { value: "~20%", label: "Faster Pages" },
+        { value: "DLQ", label: "Retries" },
+        { value: "Redis", label: "Recs Cache" }
       ],
       demoLink: "#",
       githubLink: "https://github.com/NithinGoud2605/Ecommerce-Site-with-django",
-      imageUrl: "/assets/projects/ecommerce-platform.jpg",
       icon: (
         <svg className="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="10" y="20" width="80" height="60" rx="8" stroke="currentColor" strokeWidth="3" fill="none"/>
@@ -95,7 +130,6 @@ const Projects = () => {
       ],
       demoLink: "#",
       githubLink: "https://github.com/NithinGoud2605/MoneyScale",
-      imageUrl: "/assets/projects/moneyscale.jpg",
       icon: (
         <svg className="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="50" cy="50" r="30" stroke="currentColor" strokeWidth="3" fill="none"/>
@@ -138,7 +172,6 @@ const Projects = () => {
       ],
       demoLink: "#",
       githubLink: "https://github.com/NithinGoud2605/Dehliverit",
-      imageUrl: "/assets/projects/dehliver-it.jpg",
       icon: (
         <svg className="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="20" y="30" width="60" height="40" rx="8" stroke="currentColor" strokeWidth="3" fill="none"/>
@@ -155,14 +188,14 @@ const Projects = () => {
     },
     {
       id: 4,
-      title: "DDoS Detection Using CIC Flow Data",
+      title: "AI Network Threat & DDoS Detection System",
       subtitle: "Python · Scikit-learn · XGBoost · CIC-IDS2017 · Flask",
       category: "Cybersecurity ML",
       description: "ML system for DDoS detection using CIC-IDS2017 network flows with high-accuracy ensemble models.",
       features: [
-        "Designed pipeline: parsing & cleaning flow features (80+), scaling, feature selection, and SMOTE for imbalance.",
-        "Trained RF/XGBoost ensemble to 98%+ F1; tracked ROC-AUC, precision/recall; threshold tuning per attack type.",
-        "Packaged model as reproducible scikit-learn Pipeline with versioned artifacts.",
+        "ML pipeline for network traffic analysis over 80+ flow-level features, with scaling and feature selection.",
+        "Trained Random Forest and XGBoost models to 98%+ F1, with threshold tuning and ROC-AUC evaluation.",
+        "Packaged as a reproducible scikit-learn pipeline with versioned artifacts.",
         "Deployed in shadow mode to compare against baseline traffic before enforcing blocks.",
         "Real-time Flask REST API for predictions."
       ],
@@ -180,8 +213,7 @@ const Projects = () => {
         { value: "Real-time", label: "Detection" }
       ],
       demoLink: "#",
-      githubLink: "https://github.com/NithinGoud2605/Shorts-Automation",
-      imageUrl: "/assets/projects/ddos-detection.jpg",
+      githubLink: "#",
       icon: (
         <svg className="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="50" cy="50" r="35" stroke="currentColor" strokeWidth="3" fill="none"/>
@@ -223,8 +255,7 @@ const Projects = () => {
         { value: "0", label: "Manual Edits" }
       ],
       demoLink: "#",
-      githubLink: "https://github.com/NithinGoud2605/AI-Resume-Evaluator",
-      imageUrl: "/assets/projects/youtube-automation.jpg",
+      githubLink: "https://github.com/NithinGoud2605/Shorts-Automation",
       icon: (
         <svg className="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="15" y="25" width="70" height="50" rx="8" stroke="currentColor" strokeWidth="3" fill="none"/>
@@ -264,8 +295,7 @@ const Projects = () => {
         { value: "$0.047", label: "Cost/100 CVs" }
       ],
       demoLink: "#",
-      githubLink: "#",
-      imageUrl: "/assets/projects/resume-evaluator.jpg",
+      githubLink: "https://github.com/NithinGoud2605/AI-Resume-Evaluator",
       icon: (
         <svg className="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="20" y="15" width="60" height="70" rx="5" stroke="currentColor" strokeWidth="3" fill="none"/>
@@ -393,13 +423,15 @@ const Projects = () => {
                     </div>
                     {/* Action Buttons - Top Right (Code only) */}
                     <div className="flex gap-2 ml-4">
-                      <a 
-                        href={current.githubLink} 
+                      {current.githubLink && current.githubLink !== '#' && <a 
+                        href={current.githubLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="bg-black-300 hover:bg-black-200 text-white px-3 py-1.5 rounded-lg transition-all duration-300 border border-white/20 hover:border-white/40 font-semibold transform hover:scale-105 flex items-center space-x-1 text-xs"
                       >
                         <span>📂</span>
                         <span>Code</span>
-                      </a>
+                      </a>}
                     </div>
                   </div>
                   
